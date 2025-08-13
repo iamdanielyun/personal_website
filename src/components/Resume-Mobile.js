@@ -42,6 +42,30 @@ function Resume_Mobile() {
                         <p className="heading">Experience</p>
                         <hr />
 
+                        {/* Arcesium */}
+                        <ul className="experience-heading">
+                            <li>
+                                <b className="school">Software Engineer Intern</b>  
+                                <br />
+                                <i className="major"><Link to={"https://www.arcesium.com/who-we-are"} target="_blank">Arcesium</Link></i>
+                            </li>
+                            
+                            <li className="date">
+                                May 2025 - Aug 2025
+                            </li>
+                        </ul>
+
+                        <ul className="experience-list">
+                            <li>
+                                Developed and deployed a <b>Java/Kotlin</b> API endpoint using <b>Protobuf</b> for schema defintion, 
+                                optimizing query performance by <b>40%</b> and supporting <b>1,000+</b> daily internal users
+                            </li>
+                            <li>
+                                Fine-tuned <b>Claude AI</b> via prompt engineering to auto-generate <b>React + TypeScript</b> UI screens for internal
+                                tools, reducing manual development and debugging time for new API integrations by <b>75%</b>                    
+                            </li>
+                        </ul>
+
                         {/* CACI */}
                         <ul className="experience-heading">
                             <li>

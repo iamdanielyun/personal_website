@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import {motion} from "framer-motion";
 import profile_image from "../icons/profile_image.jpeg";
 import thumbs_up from "../icons/thumbs_up.jpg";
+import hawksmoor from "../icons/hawksmoor.jpg";
 import Home from "./Home";
 // import profile_image from "https://danielyun.onrender.com/static/media/profile_image.c621a703a7b5ebf5d4ff.jpeg";
 
@@ -50,7 +51,7 @@ function Home_Mobile() {
                     </ul> */}
                     <div className="profile">
 
-                        <center><img src={thumbs_up} className="profile_image"></img></center> 
+                        <center><img src={hawksmoor} className="profile_image"></img></center> 
 
                         <p className="description">
 

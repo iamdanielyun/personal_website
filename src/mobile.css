@@ -166,12 +166,9 @@ a {
 /* Profile Pic */
 .profile_image {
     transform: translate(7%, 0%);
-    width: 70%;
-    max-width: 70%;
-    height: 70%;
-    max-height: 70%;
-    margin-top: -5vh;
-    border-radius: 50%;
+    width: 90%;
+    height: 120%;
+    border-radius: 3%;
 }
 
 /* Social Media */

@@ -36,6 +36,27 @@ function Resume() {
                         <p className="heading">Experience</p>
                         <hr />
 
+                        {/* Arcesium */}
+                        <div className="resume-experience-item">
+                            <div className="resume-education-heading">
+                                <b className="resume-education-heading-school">Software Engineer Intern</b>
+                                <p className="resume-education-heading-major"><Link to={"https://www.arcesium.com/who-we-are"} target="_blank">Arcesium</Link></p>
+                                
+                                <ul className="resume-experience-list">
+                                    <li>
+                                        Developed and deployed a <b>Java/Kotlin</b> API endpoint using <b>Protobuf</b> for schema defintion, 
+                                        optimizing query performance by <b>40%</b> and supporting <b>1,000+</b> daily internal users
+                                    </li>
+                                    <li>
+                                        Fine-tuned <b>Claude AI</b> via prompt engineering to auto-generate <b>React + TypeScript</b> UI screens for internal
+                                        tools, reducing manual development and debugging time for new API integrations by <b>75%</b>                    
+                                    </li>
+                                </ul>
+                            </div>
+                            
+                            <p className="resume-education-date">May 2025 - Aug 2025</p>
+                        </div>
+
                         {/* CACI */}
                         <div className="resume-experience-item">
                             <div className="resume-education-heading">
@@ -64,7 +85,7 @@ function Resume() {
                                 </ul>
                             </div>
                             
-                            <p className="resume-education-date">May 2024 - Present</p>
+                            <p className="resume-education-date">May 2024 - Aug 2024</p>
                         </div>
 
                         {/* Paraxial */}
