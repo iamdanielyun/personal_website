@@ -1,14 +1,14 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import {motion} from "framer-motion";
-import profile_image from "../icons/profile_image.jpeg";
+import profile_image from "../icons/profile_image.jpg";
 import gym from "../icons/gym.jpg";
 import food from "../icons/texas_de_brazil.jpg";
 import thumbs_up from "../icons/thumbs_up.jpg";
 import hawksmoor from "../icons/hawksmoor.jpg";
 
 function Home(props) {
-    const images = [hawksmoor, thumbs_up, gym, food];
+    const images = [profile_image, thumbs_up, gym, food];
     const [img_index, setImg_index] = useState(0);
     const handleNext = () => {
         setImg_index((prevIndex) => (prevIndex + 1) % images.length); // Loop to the first image if we reach the end
@@ -46,7 +46,7 @@ function Home(props) {
                         <img src={gym} alt="Another" className="profile_image" />
                         <img src={food} alt="Yet Another" className="profile_image" /> */}
                         <img
-                            src={images[0]}     //photo at hawksmoor
+                            src={images[0]}     //new profile image at Wolfgang
                             alt="Displayed"
                             className="profile_image"
                         />
