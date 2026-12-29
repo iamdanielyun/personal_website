@@ -1,34 +1,21 @@
-import './App.css';
-import './mobile.css';
-import { BrowserRouter as Router } from 'react-router-dom';
-import AnimatedRoutes from './components/AnimatedRoutes';
-import Navbar from './components/Navbar';
-import Footer from './components/Footer';
+import "./App.css";
+import { BrowserRouter as Router } from "react-router-dom";
+import AnimatedRoutes from "./components/AnimatedRoutes";
+import Navbar from "./components/Navbar";
+import Footer from "./components/Footer";
 
-  // function App() {
-  //   const location = useLocation();
-
-  //   return (
-  //     <Router>
-  //       <Routes>
-  //         <Route exact path='/' element={<Home />}/>
-  //         <Route path='/projects' element={<Projects />}/>
-  //         <Route path='/resume' element={<Resume />}/>
-  //         <Route path='*' element={<Navigate to="/" replace />}/>
-  //       </Routes>
-  //     </Router>
-  //   )   
-  // }
-
-  function App() {
-    
-    return (
-      <Router>
+function App() {
+  return (
+    <Router>
+      <div className="app">
         <Navbar />
-        <AnimatedRoutes />
+        <main className="app__main">
+          <AnimatedRoutes />
+        </main>
         <Footer />
-      </Router>
-    )
-  }
+      </div>
+    </Router>
+  );
+}
 
 export default App;

@@ -1,195 +1,224 @@
-import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
+import FlipCard from "./FlipCard";
+import PageTransition from "./PageTransition";
 
 function Resume() {
-    return (
-        <div>
-            <motion.div
-                initial={{ opacity: 0, scale: 0.7 }}
-                animate={{ opacity: 1, scale: 1 }} 
-                exit={{ opacity: 0, scale: 0.7 }}
-                transition={{ duration: 1 }}
-                style={{
-                    alignItems: "center",
-                    willChange: 'transform',  
-                    transformOrigin: 'center center',
-                }}
-            >
-                <div className="resume">
-                    
-                    {/************************************************************ Education *****************************************************/}
-                    <div className="resume-education">
-                        <p className="heading">Education</p>
-                        <hr />
-
-                        <div className="resume-education-item">
-                            <div className="resume-education-heading">
-                                <b className="resume-education-heading-school">Rensselaer Polytechnic Institute</b>
-                                <p className="resume-education-heading-major">B.S. in Computer Science | GPA: 3.6</p>
-                            </div>
-                            <p className="resume-education-date">Aug 2022 - Dec 2025</p>
-                        </div>
-                    </div>
-
-                    {/************************************************************ Experience *****************************************************/}
-                    <div className="resume-education">
-                        <p className="heading">Experience</p>
-                        <hr />
-
-                        {/* Arcesium */}
-                        <div className="resume-experience-item">
-                            <div className="resume-education-heading">
-                                <b className="resume-education-heading-school">Software Engineer Intern</b>
-                                <p className="resume-education-heading-major"><Link to={"https://www.arcesium.com/who-we-are"} target="_blank">Arcesium</Link></p>
-                                
-                                <ul className="resume-experience-list">
-                                    <li>
-                                        Developed and deployed a <b>Java/Kotlin</b> API endpoint using <b>Protobuf</b> for schema defintion, 
-                                        optimizing query performance by <b>40%</b> and supporting <b>1,000+</b> daily internal users
-                                    </li>
-                                    <li>
-                                        Fine-tuned <b>Claude AI</b> via prompt engineering to auto-generate <b>React + TypeScript</b> UI screens for internal
-                                        tools, reducing manual development and debugging time for new API integrations by <b>75%</b>                    
-                                    </li>
-                                </ul>
-                            </div>
-                            
-                            <p className="resume-education-date">May 2025 - Aug 2025</p>
-                        </div>
-
-                        {/* CACI */}
-                        <div className="resume-experience-item">
-                            <div className="resume-education-heading">
-                                <b className="resume-education-heading-school">Software Engineer Intern</b>
-                                <p className="resume-education-heading-major"><Link to={"https://caci.com/"} target="_blank">CACI</Link></p>
-                                
-                                <ul className="resume-experience-list">
-                                    <li>
-                                        Developed a financial planning tool that streamlined tracking charges and hours for <b>5,000+</b>
-                                        employees, reducing time spent on manual workload by <b>~35%</b> per biweekly period, saving managers
-                                        <b>5+</b> hours/week
-                                    </li>
-                                    <li>
-                                        Strategically leveraged <b>Python</b> and <b>SQL</b> to design a scalable <b>data</b> model and 
-                                        <b>20+ RESTful</b> API endpoints, tested rigorously using <b>Unittest</b> and <b>Postman, </b>
-                                        optimizing processing speed and memory usage by <b>∼23%</b>                     
-                                    </li>
-                                    <li>
-                                        Crafted a user-friendly frontend utilizing <b>React.js</b> and <b>Material UI,</b> enhancing user experience and 
-                                        visual appeal, also reducing development time by <b>∼25%</b> using reusable components
-                                    </li>
-                                    <li>
-                                        Engaged in regular sprints using <b>Agile</b> methodologies, collaborating closely with project managers to 
-                                        gather feedback, plan next steps, and debug issues, reducing feature development time by <b>~20%</b>∼
-                                    </li>
-                                </ul>
-                            </div>
-                            
-                            <p className="resume-education-date">May 2024 - Aug 2024</p>
-                        </div>
-
-                        {/* Paraxial */}
-                        {/* <div className="resume-experience-item">
-                            <div className="resume-education-heading">
-                                <b className="resume-education-heading-school">AI/ML Research Intern</b>
-                                <p className="resume-education-heading-major"><Link to={"https://paraxialtech.com/"} target="_blank">Paraxial Tech</Link></p>
-                                
-                                <ul className="resume-experience-list">
-                                    <li>
-                                        Generated relevant data by running scripts on real cases containing lung CT scans
-                                    </li>
-                                    <li>
-                                        Leveraged visualization tools such as <Link to={"https://www.paraview.org/"} target="_blank">Paraview</Link>   
-                                        &nbsp;to further analyze and filter the data                        
-                                    </li>
-                                    <li>
-                                        In progress...                      
-                                    </li>
-                                </ul>
-                            </div>
-                            
-                            <p className="resume-education-date">Mar 2024 - Present</p>
-                        </div> */}
-
-                        {/* AfterFlea AIOS */}
-                        <div className="resume-experience-item">
-                            <div className="resume-education-heading">
-                                <b className="resume-education-heading-school">Software Engineer Intern</b>
-                                <p className="resume-education-heading-major"><Link to={"https://afterflea.com/"} target="_blank">AfterFlea AIOS</Link></p>
-                                
-                                <ul className="resume-experience-list">
-                                    <li>
-                                        Engineered a scalable social media platform driven by artificial personas representing users, increasing user 
-                                        engagement by <b>~20%</b> through personalized interactions between <b>100+</b> personas                                    
-                                    </li>
-                                    <li>
-                                        Designed and implemented <b>MongoDB</b> schemas and <b>15+ Express.js</b> API endpoints, optimizing backend 
-                                        workflows and reducing query response time by <b>~18%</b>
-                                    </li>
-                                    <li>
-                                        Built a responsive landing page using <b>React.js</b>, ensuring seamless navigation across <b>30+</b> communities 
-                                    </li>
-                                    <li>
-                                        Collaborated with a lead ML engineer to integrate <b>OpenAI</b>, generating <b>200+</b> persona-driven conversations,
-                                        boosting user retention by <b>~14%</b> through real-time interactions
-                                    </li>
-                                    <li>
-                                        Participated in <b>CI/CD</b> pipeline integration, resolving <b>10+</b> merge conflicts and reducing build failure rates 
-                                        by <b>~15%</b>, gaining comprehensive knowledge on the <b>Software Development Life Cycle (SDLC)</b>
-                                    </li>
-                                </ul>
-                            </div>
-                            
-                            <p className="resume-education-date">Jan 2024 - Apr 2024</p>
-                        </div>
-
-                        {/* CSSI */}
-                        <div className="resume-experience-item">
-                            <div className="resume-education-heading">
-                                <b className="resume-education-heading-school">Computer Science Summer Institute</b>
-                                <p className="resume-education-heading-major"><Link to={"https://google.com/"} target="_blank">Google</Link></p>
-
-                                <ul className="resume-experience-list">
-                                    <li>
-                                        Configured individual coding projects by using concepts such as variables, data types, functions and <b>REST</b> APIs
-                                    </li>
-                                    <li>
-                                        Delivered a collaborative final project presentation to Google software engineers and program leaders
-                                    </li>
-                                    <li>
-                                        Attended product design, resume development, and software engineering interview workshops
-                                    </li>
-                                </ul>
-                            </div>
-                            
-                            <p className="resume-education-date">Jun 2022 - Aug 2022</p>
-                        </div>
-                    </div>
-
-                    {/************************************************************ Technical Skills *****************************************************/}
-                    <div className="resume-skills">
-                        <p className="heading">Technical Skills</p>
-                        <hr />
-
-                        <ul>
-                            <li>
-                                <b>Programming Languages:</b>  &nbsp;
-                                <span>C, C++, Python, SQL, Java, JavaScript, HTML/CSS</span>
-                            </li>
-                            <li>
-                                <b>Frameworks:</b>  &nbsp;
-                                <span>Spring Boot, React.js, Express.js, Node.js, Flask, Django, PostgreSQL, mongoDB</span>
-                            </li>
-                            <li>
-                                <b>Dev Tools:</b>  &nbsp;
-                                <span>Github, JUnit, AWS, Postman, VSCode, Linux</span>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </motion.div>
+  return (
+    <PageTransition className="container page resume">
+      {/* ---------------- Education ---------------- */}
+      <section className="section">
+        <div className="section__head">
+          <span className="section__index">01</span>
+          <h1 className="section__title">Education</h1>
         </div>
-    )
+
+        <article className="entry">
+          <div className="entry__body">
+            <h2 className="entry__role">Rensselaer Polytechnic Institute</h2>
+            <p className="entry__org">B.S. in Computer Science &middot; GPA: 3.6</p>
+          </div>
+          <p className="entry__date">Aug 2022 &ndash; Dec 2025</p>
+        </article>
+      </section>
+
+      {/* ---------------- Experience ---------------- */}
+      <section className="section">
+        <div className="section__head">
+          <span className="section__index">02</span>
+          <h2 className="section__title">Experience</h2>
+          <p className="section__note mono-label">Select a card for details</p>
+        </div>
+
+        <div className="cards">
+          {/* Klaviyo */}
+          <FlipCard
+            className="card--text"
+            label="Software Engineer at Klaviyo"
+            front={
+              <>
+                <p className="card__date mono-label">Jun 2026 &ndash; Present</p>
+                <h3 className="entry__role">Software Engineer</h3>
+                <p className="entry__org">Klaviyo</p>
+              </>
+            }
+            back={
+              <>
+                <p className="card__back-title">
+                  Software Engineer &middot;{" "}
+                  <a href="https://www.klaviyo.com/" target="_blank" rel="noreferrer">
+                    Klaviyo
+                  </a>
+                </p>
+                <ul className="bullets">
+                  <li>
+                    Built and shipped a full-stack{" "}
+                    <a
+                      href="https://help.klaviyo.com/hc/en-us/articles/53962448578715"
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      Custom HTML
+                    </a>{" "}
+                    form block for Klaviyo&rsquo;s signup-form builder (
+                    <b>React/TypeScript, Django/Python</b>) across <b>15+</b>{" "}
+                    merged PRs; led a staged <b>Statsig</b> and paid-plan
+                    rollout to <b>GA</b> with zero rollbacks, reaching{" "}
+                    <b>407k+</b> accounts (<b>~65.8% adoption across paid
+                    accounts</b>)
+                  </li>
+                  <li>
+                    Shipped EU Tracking Consent Collection for{" "}
+                    <a
+                      href="https://help.klaviyo.com/hc/en-us/articles/360026474752"
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      Klaviyo Signup Forms
+                    </a>{" "}
+                    to <b>GA</b>, giving <b>5,554</b> merchant accounts{" "}
+                    (<b>~$44M ARR</b>) a path to comply with France&rsquo;s{" "}
+                    <a href="https://www.cnil.fr/en" target="_blank" rel="noreferrer">
+                      CNIL
+                    </a>{" "}
+                    and Italy&rsquo;s{" "}
+                    <a
+                      href="https://www.garanteprivacy.it/web/garante-privacy-en"
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      Garante
+                    </a>{" "}
+                    rulings
+                  </li>
+                  <li>
+                    Retained a <b>~$480k ARR</b> enterprise account at risk of
+                    churn by fast-tracking the consent block under limited
+                    availability; gathered requirements on a customer call,
+                    shipped revisions, and delivered ahead of the{" "}
+                    <a href="https://www.cnil.fr/en" target="_blank" rel="noreferrer">
+                      CNIL
+                    </a>{" "}
+                    deadline
+                  </li>
+                  <li>
+                    Enabled secure <b>service-to-service</b> communication
+                    between the Forms internal service and the Appsec service on{" "}
+                    <b>Kubernetes</b> by configuring <b>egress/ingress</b> rules
+                    across the two pods, allowing{" "}
+                    <a
+                      href="https://www.klaviyo.com/composer"
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      Composer
+                    </a>{" "}
+                    to publish forms through the <b>internal publish API</b>
+                  </li>
+                  <li>
+                    Built an <b>asynchronous</b>, queue-driven <b>CDN</b>{" "}
+                    invalidation flow: the Forms service publishes a job to a{" "}
+                    <b>Messaging Queue</b>, and a consumer in the{" "}
+                    <b>Django monolith (EC2)</b> purges <b>Fastly</b>, keeping
+                    the onsite-modules flag in sync so forms show or hide
+                    correctly on customer storefronts
+                  </li>
+                  <li>
+                    Authored a &ldquo;Shared Context&rdquo; skill in <b>Claude</b>{" "}
+                    that distills long agent transcripts into schema-validated,{" "}
+                    <b>Git</b>-backed project records, allowing new agents to
+                    resume work from a short summary instead of re-reading
+                    history
+                  </li>
+                </ul>
+              </>
+            }
+          />
+
+          {/* Arcesium */}
+          <FlipCard
+            className="card--text"
+            label="Software Engineer Intern at Arcesium"
+            front={
+              <>
+                <p className="card__date mono-label">May 2025 &ndash; Aug 2025</p>
+                <h3 className="entry__role">Software Engineer Intern</h3>
+                <p className="entry__org">Arcesium</p>
+              </>
+            }
+            back={
+              <>
+                <p className="card__back-title">
+                  Software Engineer Intern &middot;{" "}
+                  <a
+                    href="https://www.arcesium.com/who-we-are"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    Arcesium
+                  </a>
+                </p>
+                <ul className="bullets">
+                  <li>
+                    Built the core backend <b>API</b> for a critical internal
+                    tool using <b>Java/Kotlin</b> with a <b>microservices</b>{" "}
+                    architecture, automating <b>SQL</b> updates to streamline a
+                    key feature, achieving a <b>40%+</b> performance gain for{" "}
+                    <b>300+</b> engineers who used the tool daily
+                  </li>
+                  <li>
+                    Wrote <b>15+</b> unit and integration tests in <b>Kotlin</b>,
+                    achieving <b>95%+</b> code coverage that handled all edge
+                    cases
+                  </li>
+                  <li>
+                    Fine-tuned <b>Claude AI</b> via <b>prompt engineering</b> to
+                    auto-generate <b>React.js + TypeScript</b> UI screens for
+                    internal tools, reducing manual debugging time for new API
+                    integrations by <b>75%</b>
+                  </li>
+                  <li>
+                    Authored an internal technical blog post documenting the key
+                    pitfalls and optimizations of AI-generated <b>UIs</b>,
+                    reaching <b>100+</b> engineers
+                  </li>
+                </ul>
+              </>
+            }
+          />
+
+        </div>
+      </section>
+
+      {/* ---------------- Technical skills ---------------- */}
+      <section className="section">
+        <div className="section__head">
+          <span className="section__index">03</span>
+          <h2 className="section__title">Technical Skills</h2>
+        </div>
+
+        <div className="skills">
+          <div className="skills__row">
+            <span className="skills__label">Programming Languages</span>
+            <span className="skills__value">
+              C, C++, Python, SQL, Java, JavaScript, HTML/CSS
+            </span>
+          </div>
+          <div className="skills__row">
+            <span className="skills__label">Frameworks</span>
+            <span className="skills__value">
+              Spring Boot, React.js, Express.js, Node.js, Flask, Django,
+              PostgreSQL, MongoDB
+            </span>
+          </div>
+          <div className="skills__row">
+            <span className="skills__label">Dev Tools</span>
+            <span className="skills__value">
+              GitHub, JUnit, AWS, Postman, VS Code, Linux
+            </span>
+          </div>
+        </div>
+      </section>
+    </PageTransition>
+  );
 }
 
 export default Resume;
