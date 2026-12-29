@@ -1,346 +1,711 @@
-body {
+/* ============================================================
+   Layout and components.
+   Mobile-first: the base rules are the phone layout, and
+   min-width queries add complexity only as space allows.
+   ============================================================ */
+
+/* ---------------- App shell: sticky footer ---------------- */
+.app {
   position: relative;
-  /* height: 100vh; */
-  padding-bottom: 15vh;
-  width: 98vw;
-  margin: 0;
-  background-color: #d0d7de;
-  /* background-color: #d7dce2; */
-  /* background-color: #1a202c; */
+  z-index: 1;                    /* sits above the fixed glow layer */
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
 }
 
-.favicon {
-  height: 10px;
-  width: 5px;
+/* Centring the content vertically only has an effect when a page is
+   shorter than the viewport, so tall pages are untouched. */
+.app__main {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 
-.logo {
-  height: 30px;
-  margin-right: 2vh;
-}
-
-a {
-  color: rgb(3, 3, 253);
-  text-decoration: none;
-}
-
-/***************************** FOOTER *****************************/
-.footer {
-  bottom: 0;
-  position: absolute;
+.container {
   width: 100%;
-  display: flex;
-  justify-content: space-between;  
-  align-items: center;  
-  font-size: 14px;
-  padding: 0px 18px; 
-  background-color: #ced3df;
-  /* background-color: rgb(247, 247, 247); */
-  /* background-color: #becbe8; */
-  min-height: 15vh;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 5vw, 3.5rem);
 }
 
-.footer-left, .footer-middle {
-  list-style: none;
-  font-size: 14px;
-  margin-left: 5%;
-  max-width: fit-content;
+.page { padding-block: clamp(2.5rem, 7vw, 5rem); }
+
+/* Small uppercase monospace label, used for eyebrows and indices. */
+.mono-label {
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
 }
 
-.footer-left li a{
-  order: -1; 
-  text-decoration: none;
-  color: black; 
-  display: flex; 
-}
-
-.footer-middle {
-  font-size: 25px;
-  display: flex;
-}
-
-.footer-middle li i {
-  text-decoration: none;
-  margin-left: 10px;
-}
-
-.footer-right {
-  list-style: none;
-  margin-right: 8%;
-  max-width: fit-content;
-}
-
-.footer-right li {
-  text-decoration: none;
-  color: black;
-}
-
-/***************************** NAVBAR *****************************/
+/* ---------------- Navbar ---------------- */
 .navbar {
-  display: flex;
-  width: 100%;
-  right: 0;
+  position: sticky;
   top: 0;
-  justify-content: space-between;  
-  align-items: center;  
-  font-size: 15px;
-  padding: 5px; 
-  margin-bottom: 15vh;
+  z-index: 20;
+  background-color: rgba(7, 10, 18, 0.72);
+  -webkit-backdrop-filter: saturate(160%) blur(14px);
+  backdrop-filter: saturate(160%) blur(14px);
+  border-bottom: 1px solid var(--hairline);
 }
 
-.left-item {
-  list-style: none;
-  font-size: 27px;
-  margin-left: 5%;
+.navbar__inner {
+  min-height: var(--nav-h);
   display: flex;
-}
-
-.left-item li, .logo {
-  transition: transform 1s ease;
-  margin-right: 2vw;
-}
-
-.left-item li a{
-  order: -1; 
-  text-decoration: none;
-  color: black; 
-  display: flex; 
-}
-
-.nav-list {
-  list-style: none;
-  display: flex;  
-  margin: 0;
-  padding: 0;
-}
-
-.nav-list li {
-  margin-left: 12%;
-  transition: transform 0.5s ease;
-}
-
-.nav-list li a {
-  text-decoration: none;
-  color: black; 
-}
-
-.nav-list li:last-child {
-  margin-right: 15vw;
-}
-
-/* HOVER STYLING */
-.nav-list li:hover, .left-item li:hover {
-  transform: scale(1.3);
-}
-
-/***************************** HOME PAGE *****************************/
-
-/* Summary abt me */
-.home {
-  justify-content: space-between;
   align-items: center;
-  height: 100vh;
+  justify-content: space-between;
+  gap: var(--space-m);
 }
 
-.greeting {
-  font-size: 60px;
-  font-family: 'Hepta Slab', serif;
-  font-family: 'Karla', sans-serif;
-  font-family: 'Raleway', sans-serif;
-  font-family: 'Rubik', sans-serif;
+.navbar__brand {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;              /* standalone link: full touch target */
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--ink);
+  white-space: nowrap;
 }
 
-.description {
-  /* top: 30%; */
-  left: 55%;
-  right: 10%;
-  line-height: 4vh;
-  font-size: 18px;
-  position: absolute;
+.navbar__brand:hover { text-decoration: none; color: var(--accent); }
+
+.navbar__brand-initial {
+  color: var(--accent);
+  margin-right: 0.04em;
 }
 
-/* Social Media */
-#linkedin {
-  color: #2a4b83; 
-}
-
-#github {
-  color: #1f304c; 
-}
-
-#facebook {
-  color: #2a4b83; 
-}
-
-/* Profile Pic */
-.profile_image {
-  max-width: 120%;
-  height: 100%;
-  border-radius: 3%;
-}
-
-.profile_image_container {
-  margin-left: 14vw;
-  position: absolute;
-  width: 100%;
-}
-  
-.image_slider {
-    display: flex; /* Puts images in a row */
-}
-  
-.prev_button, .next_button {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    background-color: rgba(0, 0, 0, 0.5);
-    color: white;
-    border: none;
-    padding: 10px;
-    cursor: pointer;
-    font-size: 18px;
-}
-  
-.prev_button {
-    left: 2%;
-}
-
-.next_button {
-    right: 2%;
-}
-
-.prev_button:hover, .next_button:hover {
-    background-color: rgba(0, 0, 0, 0.8); /* Darken on hover */
-}
-
-.description, .profile_image_container {
-  flex: 1;
-  max-width: calc(40% - 10vw);
-}
-
-/***************************** RESUME *****************************/
-.resume {
-  margin-left: 14%;
-  max-width: 72%;
-  position: relative;
-}
-
-.resume div {
-  padding-bottom: 10vh;
-}
-
-.resume-education {
-  margin-bottom: -15%;
-}
-
-.resume-education-item {
+.navbar__links {
   display: flex;
-  flex-direction: row;
+  align-items: center;
+  gap: clamp(0.125rem, 1.5vw, 0.5rem);
 }
 
-.resume-education-heading {
+.navbar__link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;              /* comfortable touch target */
+  padding-inline: clamp(0.55rem, 2vw, 0.9rem);
+  border-radius: var(--radius-sm);
+  color: var(--ink-soft);
+  font-size: var(--step--1);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  transition: color .2s ease, background-color .2s ease;
+}
+
+.navbar__link:hover {
+  background-color: rgba(255, 255, 255, 0.04);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.navbar__link.is-active { color: var(--accent); }
+
+/* Hairline underline marks the current page instead of a filled pill. */
+.navbar__link.is-active::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  bottom: 6px;
+  width: 14px;
+  height: 1px;
+  background-color: var(--accent);
+}
+
+/* Labels are hidden visually on the narrowest phones but stay in the
+   accessibility tree, so screen readers still announce each link. */
+.navbar__link-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (min-width: 26rem) {
+  .navbar__link-label {
+    position: static;
+    width: auto;
+    height: auto;
+    margin: 0;
+    overflow: visible;
+    clip-path: none;
+  }
+}
+
+/* ---------------- Footer ---------------- */
+.footer {
+  margin-top: var(--space-2xl);
+  border-top: 1px solid var(--hairline);
+  background-color: rgba(4, 6, 12, 0.6);
+}
+
+.footer__inner {
   display: flex;
   flex-direction: column;
-  margin-top: 1%;
-  margin-left: 5%;
-  max-width: 50%;
+  align-items: center;
+  text-align: center;
+  gap: var(--space-m);
+  padding-block: var(--space-xl);
+  font-size: var(--step--1);
+  color: var(--ink-soft);
 }
 
-.resume-education-heading-school {
-  font-size: 30px;
+.footer__label {
+  display: block;
+  margin-bottom: 0.15rem;
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
 }
 
-.resume-education-heading-major {
-  font-size: 18px;
+.footer__social { display: flex; gap: var(--space-2xs); }
+
+.footer__social a {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  color: var(--ink-soft);
+  transition: color .2s ease, border-color .2s ease, background-color .2s ease;
 }
 
-.resume-education-date {
-  position: absolute;
-  font-size: 20px;
-  right: 15%;
+.footer__social a:hover {
+  color: var(--accent);
+  border-color: var(--hairline-strong);
+  background-color: rgba(255, 255, 255, 0.03);
 }
 
-.resume-experience-item {
+.footer__copy {
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  letter-spacing: 0.08em;
+  color: var(--ink-faint);
+}
+
+@media (min-width: 48rem) {
+  .footer__inner {
+    flex-direction: row;
+    justify-content: space-between;
+    text-align: left;
+  }
+}
+
+/* ---------------- Section headings ---------------- */
+.section + .section { margin-top: var(--space-2xl); }
+
+.section__head {
   display: flex;
-  flex-direction: row;
-  margin-bottom: -15%;
+  align-items: baseline;
+  gap: var(--space-m);
+  margin-bottom: var(--space-l);
+  padding-bottom: var(--space-m);
+  border-bottom: 1px solid var(--hairline);
 }
 
-.resume-experience-list {
-  list-style-type: square;
-  line-height: 2.5vh;
-  font-size: 18px;
+.section__index {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: var(--accent);
 }
 
-.resume-experience-list li {
-    margin-bottom: 2%;
-}
-
-.resume-skills {
-  margin-top: 15%;
-}
-
-.resume-skills ul {
-  list-style: none;
-  line-height: 4vh;
-}
-
-.resume-skills ul li {
-  font-size: 24px;
-}
-
-.resume-skills ul li span {
-  font-size: 20px;
-}
-
-/***************************** PROJECTS *****************************/
-.projects {
-  list-style: none;
-  position: relative;
-  line-height: 3vh;
-  margin-left: 14%;
-  max-width: 72%;
-}
-
-.projects div {
-  padding-bottom: 10vh;
-}
-
-.project {
-  margin-top: 2%;
-  margin-bottom: -10%;
-  margin-left: 5%;
-}
-
-.project-heading {
-  display: flex;
-  flex-direction: column;
-}
-
-.project-heading-title {
-  font-size: 30px;
-}
-
-.project-heading-languages {
-  font-size: 16px;
-  margin-top: 0.5%;
-}
-
-.project-list {
-  list-style-type: square;
-  line-height: 3.5vh;
-  font-size: 18px;
-  margin-top: -6.5%;
-}
-
-.project-image .images {
-  width: 65%;
-  height: auto;
-  border-radius: 1.5%;
-}
-
-/***************************** SHARED *****************************/
-.heading {
-  font-size: 55px;
+.section__title {
+  font-family: var(--font-display);
+  font-size: var(--step-3);
   font-weight: 300;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+  color: var(--ink);
+}
+
+/* Sits at the far end of the heading row; drops away on small screens
+   where the cards' own "Details" affordance is enough. */
+.section__note {
+  display: none;
+  margin-left: auto;
+}
+
+@media (min-width: 40rem) {
+  .section__note { display: block; }
+}
+
+/* ---------------- Shared bullet list ---------------- */
+.bullets {
+  display: grid;
+  gap: var(--space-s);
+  max-width: var(--measure);
+}
+
+.bullets li {
+  position: relative;
+  padding-left: 1.4rem;
+  color: var(--ink-soft);
+}
+
+/* A thin accent tick rather than a dot: quieter, and it lines up with
+   the monospace labels elsewhere. */
+.bullets li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.72em;
+  width: 10px;
+  height: 1px;
+  background-color: var(--accent);
+  opacity: 0.55;
+}
+
+.bullets b,
+.bullets strong {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+/* ---------------- Home ---------------- */
+.home {
+  display: grid;
+  gap: clamp(2rem, 5vw, 3rem);
+  align-items: start;
+}
+
+@media (min-width: 56rem) {
+  .home {
+    grid-template-columns: minmax(0, 21rem) minmax(0, 1fr);
+    gap: clamp(2.5rem, 5vw, 5rem);
+  }
+}
+
+/* No fixed aspect ratio and no cropping: whatever photo is dropped in
+   displays whole, portrait or landscape. */
+.home__portrait {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--radius);
+  background-color: var(--surface);
+  line-height: 0;
+}
+
+.home__portrait img {
+  width: 100%;
+  height: auto;
+}
+
+/* A faint inner edge keeps the photo from meeting the dark page abruptly. */
+.home__portrait::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05),
+              inset 0 -40px 60px -40px rgba(7, 10, 18, 0.9);
+}
+
+/* Between phone and the two-column switch, cap it so it does not
+   become an enormous banner on a tablet. */
+@media (min-width: 30rem) {
+  .home__portrait { max-width: 22rem; }
+}
+
+@media (min-width: 56rem) {
+  .home__portrait {
+    max-width: none;
+    position: sticky;
+    top: calc(var(--nav-h) + var(--space-l));
+  }
+}
+
+.home__eyebrow { margin-bottom: var(--space-m); }
+
+.home__greeting {
+  font-family: var(--font-display);
+  font-size: var(--step-4);
+  font-weight: 300;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.home__intro {
+  margin-top: var(--space-l);
+  max-width: var(--measure);
+  font-size: var(--step-1);
+  line-height: 1.75;
+  color: var(--ink-soft);
+}
+
+.home__intro p + p { margin-top: var(--space-m); }
+.home__intro strong { color: var(--ink); font-weight: 500; }
+
+.home__welcome {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: var(--space-l);
+  padding-top: var(--space-m);
+  border-top: 1px solid var(--hairline);
+  color: var(--ink);
+}
+
+.home__welcome svg { color: var(--accent); }
+
+/* ---------------- Resume entries ---------------- */
+.entry {
+  display: grid;
+  gap: var(--space-2xs);
+  padding-block: var(--space-l);
+  border-top: 1px solid var(--hairline);
+}
+
+.entry:first-of-type { border-top: 0; padding-top: 0; }
+
+.entry__date {
+  order: -1;                      /* date reads first on narrow screens */
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.entry__role {
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.entry__org {
+  font-size: var(--step-0);
+  color: var(--ink-soft);
+}
+
+.entry__points { margin-top: var(--space-m); }
+
+@media (min-width: 48rem) {
+  .entry {
+    grid-template-columns: minmax(0, 1fr) 11rem;
+    column-gap: var(--space-l);
+  }
+  .entry__body { grid-column: 1; grid-row: 1; }
+  .entry__date {
+    grid-column: 2;
+    grid-row: 1;
+    order: 0;
+    text-align: right;
+    padding-top: 0.6rem;
+    white-space: nowrap;
+  }
+}
+
+/* ---------------- Skills ---------------- */
+.skills { display: grid; gap: var(--space-l); }
+
+.skills__row { display: grid; gap: var(--space-xs); }
+
+.skills__label {
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.skills__value { color: var(--ink-soft); }
+
+@media (min-width: 40rem) {
+  .skills__row {
+    grid-template-columns: 13rem minmax(0, 1fr);
+    gap: var(--space-m);
+    align-items: baseline;
+  }
+}
+
+/* ---------------- Projects ---------------- */
+.project__head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-m);
+}
+
+.project__index {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+  padding-top: 0.2em;
+}
+
+.project__name {
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.project__stack {
+  margin-top: var(--space-2xs);
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  font-style: normal;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.project__points { margin-top: var(--space-m); }
+
+.project__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  margin-top: var(--space-l);
+}
+
+.project__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 42px;
+  padding-inline: var(--space-m);
+  border: 1px solid var(--hairline-strong);
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink);
+  transition: color .2s ease, border-color .2s ease, background-color .2s ease;
+}
+
+.project__link:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background-color: var(--accent-wash);
+  text-decoration: none;
+}
+
+/* ---------------- Flip cards ---------------- */
+.cards {
+  display: grid;
+  gap: var(--space-m);
+}
+
+/* Cards stay one per row. Narrow columns make the bullet lists on the
+   backs tall, which forced the whole card — and its sparse front — to
+   match; full width keeps the two faces close in height. */
+
+.card {
+  --card-pad: clamp(1.25rem, 3vw, 2rem);
+  perspective: 1800px;
+}
+
+/* Both faces share one grid cell, so the card is always as tall as its
+   taller side. Nothing is clipped and no height is measured in JS. */
+.card__inner {
+  display: grid;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform .7s cubic-bezier(.2, .75, .25, 1);
+}
+
+.card.is-flipped .card__inner { transform: rotateY(180deg); }
+
+.card__face {
+  grid-area: 1 / 1;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+  padding: var(--card-pad);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  background-color: var(--surface);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transition: border-color .25s ease;
+}
+
+/* Room for the "Details" affordance pinned to the bottom of the front. */
+.card__face--front { padding-bottom: calc(var(--card-pad) + 2.25rem); }
+
+.card__face--back { transform: rotateY(180deg); }
+
+/* The face turned away must not swallow clicks meant for the one in front. */
+.card:not(.is-flipped) .card__face--back { pointer-events: none; }
+.card.is-flipped .card__face--front { pointer-events: none; }
+
+.card:not(.is-flipped):hover .card__face--front,
+.card:not(.is-flipped):focus-within .card__face--front {
+  border-color: var(--hairline-strong);
+}
+
+.card__date { color: var(--ink-faint); }
+
+/* On a wide card, put the date opposite the role so the front uses its
+   width instead of stacking three short lines down the middle. */
+@media (min-width: 48rem) {
+  .card--text .card__face--front {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-content: center;
+    column-gap: var(--space-l);
+    row-gap: var(--space-2xs);
+  }
+  .card--text .card__date  { grid-column: 2; grid-row: 1; text-align: right; }
+  .card--text .entry__role { grid-column: 1; grid-row: 1; }
+  .card--text .entry__org  { grid-column: 1; grid-row: 2; }
+}
+
+/* The entire front is one button. */
+.card__toggle {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: var(--card-pad);
+  border: 0;
+  border-radius: inherit;
+  background: none;
+  font: inherit;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.card__hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition: gap .25s ease;
+}
+
+.card:hover .card__hint { gap: 0.9rem; }
+
+.card__back-title {
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.card__back-btn {
+  align-self: flex-start;
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 42px;
+  padding-inline: var(--space-m);
+  border: 1px solid var(--hairline-strong);
+  border-radius: 999px;
+  background: none;
+  font-family: var(--font-mono);
+  font-size: var(--step--2);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink);
+  cursor: pointer;
+  transition: color .2s ease, border-color .2s ease, background-color .2s ease;
+}
+
+.card__back-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background-color: var(--accent-wash);
+}
+
+/* Media inside a card: same framing as before, tighter spacing. */
+.card__media {
+  margin-top: var(--space-2xs);
+  overflow: hidden;
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius-sm);
+  background-color: var(--surface-2);
+}
+
+/* The front preview keeps the screenshot's own proportions. Cropping it
+   to fill the card cut words in half, and stretching the frame to fill
+   left a large empty panel, so the frame hugs the image and the card's
+   spare height is shared above and below the whole front. */
+/* Bounded and centred, so a full-width card does not blow the preview up
+   to fill it and the frame sits tight around the screenshot. */
+.card__face--front .card__media {
+  flex: 0 1 auto;
+  align-self: center;
+  max-width: min(40rem, 100%);
+}
+
+.card__face--front .card__media img {
+  max-height: 25rem;
+  object-fit: contain;
+}
+
+.card__face--front { justify-content: center; }
+
+.card__media img {
+  width: 100%;
+  height: auto;
+  filter: brightness(0.94);
+  transition: filter .35s ease;
+}
+
+.card:hover .card__media img { filter: brightness(1); }
+
+.card__media video {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  /* Capped so one recording does not set the height of every card in
+     the row; object-fit letterboxes rather than stretching. */
+  max-height: 14rem;
+  object-fit: contain;
+  background-color: #000;
+}
+
+/* Inside a card the links sit directly under the bullets. */
+.card .project__links { margin-top: var(--space-m); }
+
+/* A flipping card must not also animate its own entry. */
+@media (prefers-reduced-motion: reduce) {
+  .card__inner { transition: none; }
 }
